@@ -4,15 +4,17 @@
 let pdb = null;
 function abrir() {
   return pdb ??= new Promise((ok, mal) => {
-    const r = indexedDB.open("anolith-field-neon", 1);
-    r.onupgradeneeded = () => {
+    const r = indexedDB.open("anolith-field-neon", 2);
+    r.onupgradeneeded = e => {
       const d = r.result;
+      if (e.oldVersion < 2) d.createObjectStore("avances", { keyPath: "aid" });
+      if (e.oldVersion >= 1) return;
       d.createObjectStore("kv");
       d.createObjectStore("marcas", { keyPath: "o", autoIncrement: true });
       d.createObjectStore("notas", { keyPath: "nid" });
       d.createObjectStore("fotos", { keyPath: "fid" });
     };
-    r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result) };
+    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); pdb = null }; ok(r.result) };
     r.onerror = () => { pdb = null; mal(r.error) };
   });
 }
@@ -71,6 +73,7 @@ async function mudar() {
   for (const x of await all("marcas")) if (x.seq) await edit("marcas", x.o, v => ({ ...v, seq: v.seq <= (P[v.mina]?.cur || 0) ? -1 : undefined }));
   for (const f of await all("fotos")) if (f.borrada || !f.blob) await del("fotos", f.fid); else if (f.ruta) await edit("fotos", f.fid, ({ ruta, ...v }) => v);
   for (const n of await all("notas")) await edit("notas", n.nid, v => ({ ...v, env: -1 }));
+  for (const a of await all("avances")) await edit("avances", a.aid, v => ({ ...v, env: -1 }));
   await del("kv", "pkg");
 }
 const sesion = () => get("kv", "ses");
@@ -101,6 +104,17 @@ async function enviarMarcas() {
     if (!q.length) throw err("El servidor no confirmó las marcas.", { red: true });
     n += q.length;
   }
+}
+/* avances estimados. Si la tabla aún no existe en Neon, quedan guardados y no frenan el resto del envío */
+async function enviarAvances() {
+  for (const a of await all("avances")) {
+    if (a.env === a.ver) continue;
+    const { ver, env, ...x } = a;
+    try { await api("/metrics_avances?on_conflict=aid", json("POST", [{ ...x, borrada: !!a.borrada }], "resolution=merge-duplicates,return=minimal")) }
+    catch (e) { if (e.http === 404) return "Falta ejecutar 2_neon_avances.sql en Neon. Los avances nuevos siguen guardados en el teléfono."; throw e }
+    await edit("avances", a.aid, v => ({ ...v, env: ver }));
+  }
+  return "";
 }
 async function enviarNota(nid) {
   const n = await get("notas", nid), F = (await all("fotos")).filter(f => f.nid === nid && f.ruta && !f.borrada);
@@ -140,6 +154,7 @@ async function traer() {
 async function limpiar() {
   const lim = Date.now() - 90 * 864e5, P = await get("kv", "pkg") || {};
   for (const x of await all("marcas")) if (x.seq && x.seq <= (P[x.mina]?.cur || 0) && Date.parse(x.hecho) < lim) await del("marcas", x.o);
+  for (const a of await all("avances")) if (a.env === a.ver && Date.parse(a.hecho) < lim && (a.borrada || (P[a.mina]?.data.av || []).every(x => x.aid !== a.aid || x.e === "ok"))) await del("avances", a.aid);
   const viejas = new Set();
   for (const n of await all("notas")) if (n.env === n.ver && Date.parse(n.hecho) < lim) viejas.add(n.nid);
   const F = await all("fotos");
@@ -152,9 +167,11 @@ function sync(aviso) {
     const r = { ok: false };
     try {
       r.marcas = await enviarMarcas(); aviso && aviso();
+      const falta = await enviarAvances();
       r.pkg = await traer(); aviso && aviso();
       await enviarNotas(); aviso && aviso();
       await enviarFotos(); await limpiar();
+      if (falta) throw err(falta);
       r.ok = true; await put("kv", Date.now(), "ult"); await del("kv", "err");
     } catch (e) { r.error = e.message; r.red = !!e.red; r.ses = !!e.ses; await put("kv", { t: Date.now(), m: e.message, red: r.red, ses: r.ses }, "err") }
     aviso && aviso();

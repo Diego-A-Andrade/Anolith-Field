@@ -63,6 +63,7 @@ nav button.on{color:var(--cu2);background:rgba(201,138,75,.17)}
 .ops{display:grid;gap:8px}.ops .btn{justify-content:flex-start;text-align:left}
 .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fotos:empty{display:none}.fotos figure{margin:0;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--panel2)}.fotos img{width:100%;height:100%;object-fit:cover;display:block}.fotos button{position:absolute;top:4px;right:4px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center}
 .li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.li:first-of-type{border-top:0}.li>div{min-width:0;overflow-wrap:anywhere}
+.enl{font:inherit;font-weight:500;color:var(--accent-text);background:none;border:0;min-height:48px;padding:0;display:flex;align-items:center;gap:8px;cursor:pointer}.pas{display:grid;grid-template-columns:54px 1fr 54px;gap:8px;align-items:center}.an .pas input{text-align:center;font-size:22px;font-weight:600}
 .vacio{text-align:center;padding:34px 10px;color:var(--muted)}
 </style>
 </head>
@@ -76,8 +77,8 @@ nav button.on{color:var(--cu2);background:rgba(201,138,75,.17)}
 <script src="sync.js"></script>
 <script>
 "use strict";
-const VER="2.0.0",$=s=>document.querySelector(s);
-const I={frentes:'<path d="M3 20V12a9 9 0 0 1 18 0v8M7.5 20v-8a4.5 4.5 0 0 1 9 0v8"/><path d="M2 20h20"/>',hoy:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',izq:'<path d="M15 5l-7 7 7 7"/>',der:'<path d="M9 5l7 7-7 7"/>',ok:'<path d="M5 12.5l5 5L20 7"/>',nota:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',gal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/>'};
+const VER="2.1.0",$=s=>document.querySelector(s);
+const I={frentes:'<path d="M3 20V12a9 9 0 0 1 18 0v8M7.5 20v-8a4.5 4.5 0 0 1 9 0v8"/><path d="M2 20h20"/>',hoy:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',izq:'<path d="M15 5l-7 7 7 7"/>',der:'<path d="M9 5l7 7-7 7"/>',ok:'<path d="M5 12.5l5 5L20 7"/>',nota:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',suma:'<path d="M12 5v14M5 12h14"/>',gal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/>'};
 const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f=n=>(+n||0).toLocaleString("es-CL",{maximumFractionDigits:1});
@@ -87,12 +88,12 @@ const DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"]
 const hora=t=>{const d=new Date(t),z=n=>String(n).padStart(2,"0");return z(d.getDate())+"-"+z(d.getMonth()+1)+" "+z(d.getHours())+":"+z(d.getMinutes())};
 const uuid=()=>crypto.randomUUID();
 const MOTP=["Marina en la frente","Equipos trabajando","Otro"];
-const E={tab:"frentes",fecha:hoy(),q:"",niv:"",seg:"",mina:"",abiertas:new Set(),pkg:{},marcas:[],notas:[],fotos:[],ses:null,err:null,ult:0,enviando:false,nueva:null};
+const E={tab:"frentes",fecha:hoy(),q:"",niv:"",seg:"",mina:"",abiertas:new Set(),pkg:{},marcas:[],notas:[],fotos:[],avs:[],ses:null,err:null,ult:0,enviando:false,nueva:null};
 let ultHoy=hoy();
 
 /* ---- estado ---- */
 async function cargar(){
-  [E.pkg,E.marcas,E.notas,E.fotos,E.ses,E.err,E.ult]=await Promise.all([Field.get("kv","pkg").then(x=>x||{}),Field.all("marcas"),Field.all("notas"),Field.all("fotos"),Field.sesion(),Field.get("kv","err"),Field.get("kv","ult")]);
+  [E.pkg,E.marcas,E.notas,E.fotos,E.avs,E.ses,E.err,E.ult]=await Promise.all([Field.get("kv","pkg").then(x=>x||{}),Field.all("marcas"),Field.all("notas"),Field.all("fotos"),Field.all("avances"),Field.sesion(),Field.get("kv","err"),Field.get("kv","ult")]);
   const M=Object.keys(E.pkg).sort();if(!M.includes(E.mina))E.mina=M.includes(localStorage.getItem("anolith-field-mina"))?localStorage.getItem("anolith-field-mina"):M[0]||"";
 }
 const P=()=>E.pkg[E.mina]||null;
@@ -215,6 +216,60 @@ async function borrarNota(){
   await cargar();pintar();tostada("Nota eliminada");programar();
 }
 
+/* ---- avances estimados: disparos que aún no vienen en la mensura ---- */
+const nor=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,""),num=s=>{const v=parseFloat(String(s).replace(",","."));return isFinite(v)?v:0};
+const avances=()=>E.avs.filter(a=>a.mina===E.mina&&!a.borrada),avDe=n=>avances().filter(a=>a.n===n),avEst=a=>(P()?.data.av||[]).find(x=>x.aid===a.aid)||null;
+const metrosAv=a=>{const e=avEst(a),m=e&&e.e==="ok"?e.mr:a.m;return a.est==="map"?m:a.est==="par"?m*a.pc/100:0};
+const metricsListo=()=>Array.isArray(P()?.data.av);
+/* disparos que el teléfono ya conocía de esa frente: Metrics no los usa para corregir el estimado */
+const conocidos=n=>[...new Set([...(P().data.fr.find(r=>r.n===n)?.sh||[]).map(a=>a.k),...E.marcas.filter(x=>x.mina===E.mina&&nor(x.labor)===n).map(x=>x.k)])];
+function elegirFrente(){
+  const F=P().data.fr,H=hoja("Agregar avance nuevo","¿En qué frente?",[["Cancelar"]],`<label class="campo">Buscar o escribir la frente<input type="text" maxlength="80" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Ej.: ST_S7-719_N240_CX02"></label><div class="ops" id="opf"></div>`),i=H.querySelector("input"),o=H.querySelector("#opf");
+  const ver=()=>{const t=i.value.trim().toUpperCase(),q=nor(t),l=F.filter(r=>!q||nor(r.labor).includes(q)).sort((a,b)=>(+b.niv||-1)-(+a.niv||-1)||a.labor.localeCompare(b.labor)),ig=F.some(r=>r.n===q);
+    o.innerHTML=l.slice(0,q?8:12).map(r=>`<button class="btn" data-f="${esc(r.n)}" style="display:block"><b>${esc(r.labor)}</b><br><span class="lbl">${esc(r.sec)} · Nv ${esc(r.niv)}</span></button>`).join("")+(q.length>3&&!ig?`<button class="btn on" data-nueva="1">${ico("suma")} Usar “${esc(t)}” como frente nueva</button>`:"");
+    o.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>pedirAvance(F.find(r=>r.n===b.dataset.f)));const w=o.querySelector("[data-nueva]");if(w)w.onclick=()=>pedirAvance({n:q,labor:t,sec:"",niv:(t.match(/_NV?(\d{2,4})/)||[])[1]||"",nueva:true})};
+  i.oninput=ver;ver();
+}
+function pedirAvance(r,av){
+  if(!av){const ya=avDe(r.n).find(a=>a.fecha===E.fecha);if(ya){if(avEst(ya)?.e==="ok")return hoja("Ya registrado",`En <b>${esc(r.labor)}</b> ya hay un avance del ${dm(E.fecha)} corregido con la mensura.`,[["Entendido"]]);av=ya}}
+  const L=(r.sh&&r.sh.length?r.sh:P().data.fr.flatMap(x=>x.sh)).map(a=>a.m),prom=L.length?Math.round(L.reduce((s,x)=>s+x,0)/L.length*10)/10:0,edita=!!av;
+  const d=av?{...av}:{nd:1,m:0,est:"map",pc:50,mot:MOTP[0],sec:r.sec};let tocoM=edita;if(!edita)d.m=prom;const motNo=P().data.mot||[];
+  const H=hoja(edita?"Editar avance nuevo":"Avance nuevo",`<b>${esc(r.labor)}</b>\nFecha de mapeo: ${dia(edita?av.fecha:E.fecha)} ${dm(edita?av.fecha:E.fecha)}`,[["Guardar avance",()=>guardar(),"p"],...(edita?[["Eliminar",()=>hoja("¿Eliminar este avance?",`<b>${esc(r.labor)}</b>\n${f(av.m)} m estimados`,[["Sí, eliminar",()=>borrarAvance(av.aid),"p"],["Cancelar"]]),"rojo"]]:[]),["Cancelar"]],
+`${r.nueva?`<div><div class="lbl" style="margin-bottom:6px">Tipo de desarrollo</div><div class="seg" style="margin:0"><button data-s="OPEX">OPEX</button><button data-s="CAPEX">CAPEX</button></div></div>`:""}
+<div class="campo">Disparos nuevos que ves<div class="pas"><button class="btn" data-nd="-1" aria-label="Un disparo menos">−</button><input id="and" inputmode="numeric" aria-label="Disparos"><button class="btn" data-nd="1" aria-label="Un disparo más">+</button></div></div>
+<div class="campo">Metros aproximados en total<div class="pas"><button class="btn" data-am="-0.5" aria-label="Medio metro menos">−</button><input id="am" inputmode="decimal" aria-label="Metros aproximados"><button class="btn" data-am="0.5" aria-label="Medio metro más">+</button></div>${prom?`<span style="font-weight:400">Sugerido con ${f(prom)} m por disparo${r.sh&&r.sh.length?", promedio de esta frente":""}. Ajústalo a lo que ves.</span>`:""}</div>
+<div><div class="lbl" style="margin-bottom:6px">Cómo quedó</div><div class="seg" style="margin:0"><button data-e="map">Mapeado</button><button data-e="par">Parcial</button><button data-e="no">No mapeable</button></div></div><div id="aex" style="display:grid;gap:10px"></div>
+<div class="lbl">Cuando subas la mensura, Metrics lo cambia por los metros reales.${metricsListo()?"":" <b>Tu Metrics todavía no recibe avances estimados:</b> actualízalo para que lleguen a los KPI."}</div><div class="falta est warn" hidden></div>`);
+  const am=H.querySelector("#am"),and=H.querySelector("#and"),ex=H.querySelector("#aex"),falta=t=>{const x=H.querySelector(".falta");x.textContent=t;x.hidden=!t;return false};
+  const extra=()=>{if(d.est==="map"){ex.innerHTML="";return}
+    if(d.est==="par"){if(!MOTP.includes(d.mot))d.mot=MOTP[0];d.pc=d.pc||50;ex.innerHTML=`<div class="pct"><button class="btn" data-pc="-10" aria-label="Menos">−</button><b>${d.pc}%</b><button class="btn" data-pc="10" aria-label="Más">+</button></div><div class="ops">${MOTP.map(m=>`<button class="btn ${m===d.mot?"on":""}" data-mo="${esc(m)}">${esc(m)}</button>`).join("")}</div>`}
+    else{if(MOTP.includes(d.mot))d.mot="";ex.innerHTML=`<div class="ops">${motNo.slice(0,8).map(m=>`<button class="btn ${m===d.mot?"on":""}" data-mo="${esc(m)}">${esc(m)}</button>`).join("")}</div><label class="campo">Otro motivo<input type="text" id="aot" maxlength="80" value="${esc(motNo.includes(d.mot)?"":d.mot)}"></label>`;ex.querySelector("#aot").oninput=e=>{d.mot=e.target.value;ex.querySelectorAll("[data-mo]").forEach(b=>b.classList.remove("on"))}}
+    ex.querySelectorAll("[data-pc]").forEach(b=>b.onclick=()=>{d.pc=Math.min(90,Math.max(10,d.pc+ +b.dataset.pc));extra()});ex.querySelectorAll("[data-mo]").forEach(b=>b.onclick=()=>{d.mot=b.dataset.mo;extra()})};
+  const seg=()=>{H.querySelectorAll("[data-e]").forEach(b=>b.classList.toggle("on",b.dataset.e===d.est));H.querySelectorAll("[data-s]").forEach(b=>b.classList.toggle("on",b.dataset.s===d.sec))};
+  const cif=()=>{and.value=d.nd;am.value=d.m?String(d.m).replace(".",","):""};cif();seg();extra();
+  H.querySelectorAll("[data-nd]").forEach(b=>b.onclick=()=>{d.nd=Math.min(30,Math.max(1,(Math.round(num(and.value))||1)+ +b.dataset.nd));if(!tocoM&&prom)d.m=Math.round(prom*d.nd*10)/10;else d.m=num(am.value);cif()});
+  and.onchange=()=>{d.nd=Math.min(30,Math.max(1,Math.round(num(and.value))||1));if(!tocoM&&prom)d.m=Math.round(prom*d.nd*10)/10;cif()};
+  H.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{tocoM=true;d.m=Math.max(0,Math.round((num(am.value)+ +b.dataset.am)*10)/10);cif()});am.oninput=()=>{tocoM=true;d.m=num(am.value)};
+  H.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{d.est=b.dataset.e;seg();extra()});H.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{d.sec=b.dataset.s;seg()});
+  async function guardar(){
+    d.m=Math.round(num(am.value)*100)/100;d.nd=Math.min(30,Math.max(1,Math.round(num(and.value))||1));d.mot=d.est==="map"?"":String(d.mot||"").trim().slice(0,80).replace(/\|/g,"/");
+    if(!d.sec)return falta("Elige si es OPEX o CAPEX");if(!(d.m>0))return falta("Escribe los metros aproximados");if(d.m>100||d.m/d.nd>8)return falta("Son "+f(d.m/d.nd)+" m por disparo. Revisa los metros o la cantidad de disparos.");if(d.est==="no"&&!d.mot)return falta("Elige o escribe el motivo");
+    const v=edita?await Field.get("avances",av.aid):null;
+    try{await Field.put("avances",{...(v||{}),aid:v?.aid||uuid(),mina:E.mina,n:v?.n||r.n,labor:v?.labor||r.labor,sec:d.sec,niv:v?.niv??String(r.niv??""),nueva:v?.nueva??!!r.nueva,fecha:v?.fecha||E.fecha,m:d.m,nd:d.nd,est:d.est,pc:d.est==="par"?d.pc:0,mot:d.mot,ya:v?.ya||conocidos(r.n),borrada:false,hecho:new Date().toISOString(),ver:(v?.ver||0)+1})}
+    catch(e){return falta("El teléfono no pudo guardar. Revisa el espacio libre.")}
+    navigator.vibrate?.(30);await cargar();pintar();tostada("Avance guardado: "+(v?.labor||r.labor)+", "+f(d.m)+" m estimados");programar();
+  }
+}
+async function borrarAvance(aid){
+  const v=await Field.get("avances",aid);if(!v)return;
+  if(v.env===undefined)await Field.del("avances",aid);else await Field.put("avances",{...v,borrada:true,hecho:new Date().toISOString(),ver:v.ver+1});
+  await cargar();pintar();tostada("Avance eliminado");programar();
+}
+function avHTML(a,nom){
+  const e=avEst(a),ok=e?.e==="ok",t=a.est==="map"?"Mapeado":a.est==="par"?"Parcial "+a.pc+"%":"No mapeable";
+  return`<div class="disp" style="margin-top:12px;padding-bottom:0" data-aid="${a.aid}"><div class="cab"><div>${nom?`<b>${esc(a.labor)}</b><br>`:""}<span class="est ${ok?"ok":"warn"}">${ok?"Corregido con la mensura":"Estimado"}</span> <span class="lbl">${dm(a.fecha)}</span></div>${ok?"":'<button class="btn" style="min-height:44px;padding:0 12px" data-a="eav">Editar</button>'}</div><div>${t} · ${ok?f(e.mr)+" m reales (estimaste "+f(a.m)+")":f(a.m)+" m en "+a.nd+" disparo(s)"}${a.mot?" · "+esc(a.mot):""}</div>${e?.e==="rev"?`<div class="lbl">Por revisar en Metrics: ${esc(e.por||"")}</div>`:a.env!==a.ver?'<div class="lbl">por enviar</div>':""}</div>`;
+}
+
 /* ---- ventana inferior y avisos ---- */
 let alCerrar=null;
 function hoja(tit,cuerpo,bts,extra="",cerrar){
@@ -237,8 +292,8 @@ function tarjeta(r,i){
   return`<article class="card${!p&&r.tocado?" hecha":""}" data-n="${esc(r.n)}"><div class="cab"><div><div class="nom">${i?i+". ":""}${esc(r.labor)}</div><div class="lbl" style="margin-top:4px"><span class="sec ${esc(r.sec)}">${esc(r.sec)}</span> sector ${esc(r.sector)} · frente ${esc(r.frente)}</div></div><div class="mt">${p?f(r.m)+' m<br><small>'+p+(p>1?" disparos":" disparo")+"</small>":""}</div></div>
 <div class="fila" style="flex-wrap:wrap;gap:4px 14px;margin-top:6px">${!r.sh.length?'<span class="est">Sin disparos pendientes</span>':!p?`<span class="est ${nm===r.sh.length?"no":"ok"}">${nm===r.sh.length?"No mapeable":"Mapeada"}</span>`:r.tocado?`<span class="est warn">${r.sh.length-p?`Mapeados o cerrados ${r.sh.length-p} de ${r.sh.length}`:"Parcial registrado"}</span>`:""}${r.prio&&p?'<span class="est warn">Prioritaria</span>':""}${r.fin?'<span class="est">Terminada</span>':""}${p?`<span class="lbl">el más antiguo, hace ${viejo} d${par.length&&!r.tocado?" · con parcial":""}</span>`:""}</div>
 <div class="acc">${p?`<button class="btn p w" data-a="map">${ico("ok")} Mapeada (${f(r.m)} m)</button><div class="fila"><button class="btn" data-a="par">Parcial</button><button class="btn" data-a="no">No mapeable</button><button class="btn fijo" data-a="nota" aria-label="Nota o foto">${ico("nota")}</button></div>`:`<button class="btn w" data-a="nota">${ico("nota")} Nota o foto</button>`}</div>
-${nt.map(n=>notaHTML(n)).join("")}
-${r.sh.length>1||(r.sh.length&&r.tocado)?`<details ${ab?"open":""}><summary>Ver disparos (${r.sh.length})</summary>${r.sh.slice().sort(orden).map(a=>`<div class="disp" data-k="${esc(a.k)}"><div class="cab"><span>${dia(a.d).slice(0,3)} ${dm(a.d)} · turno ${esc(a.t)}</span><b>${f(a.m)} m</b></div>${a.s.st==="ok"?'<span class="est ok">Mapeado '+dm(a.s.md)+"</span>":a.s.st==="no"?'<span class="est no">No mapeable · '+esc(a.s.mot||"sin motivo")+"</span>":(a.s.pp?`<span class="est warn">Parcial ${a.s.pp}% · ${esc(a.s.mot)}</span>`:"")+`<div class="fila"><button class="btn on" data-a="map">Mapeado</button><button class="btn" data-a="par">Parcial</button><button class="btn" data-a="no">No mapeable</button></div>`}</div>`).join("")}</details>`:""}</article>`;
+${avDe(r.n).filter(a=>avEst(a)?.e!=="ok"||a.fecha===E.fecha).map(a=>avHTML(a)).join("")}${nt.map(n=>notaHTML(n)).join("")}
+${r.sh.length>1||(r.sh.length&&r.tocado)?`<details ${ab?"open":""}><summary>Ver disparos (${r.sh.length})</summary>${r.sh.slice().sort(orden).map(a=>`<div class="disp" data-k="${esc(a.k)}"><div class="cab"><span>${dia(a.d).slice(0,3)} ${dm(a.d)} · turno ${esc(a.t)}</span><b>${f(a.m)} m</b></div>${a.s.st==="ok"?'<span class="est ok">Mapeado '+dm(a.s.md)+"</span>":a.s.st==="no"?'<span class="est no">No mapeable · '+esc(a.s.mot||"sin motivo")+"</span>":(a.s.pp?`<span class="est warn">Parcial ${a.s.pp}% · ${esc(a.s.mot)}</span>`:"")+`<div class="fila"><button class="btn on" data-a="map">Mapeado</button><button class="btn" data-a="par">Parcial</button><button class="btn" data-a="no">No mapeable</button></div>`}</div>`).join("")}</details>`:""}<button class="enl" data-a="av">${ico("suma")} Avance que no está en la mensura</button></article>`;
 }
 const notaHTML=n=>{const F=E.fotos.filter(x=>x.nid===n.nid&&!x.borrada&&!x.suelta);return`<div class="disp" style="margin-top:12px;padding-bottom:0" data-nid="${n.nid}"><div class="cab"><span class="lbl">Nota del ${dm(n.fecha)}${n.env!==n.ver?" · por enviar":""}</span><button class="btn" style="min-height:44px;padding:0 12px" data-a="enota">Editar</button></div><div style="white-space:pre-line;overflow-wrap:anywhere">${esc(n.texto)}</div>${F.length?`<div class="fotos" style="margin-top:8px">${F.map(x=>`<figure><img src="${urlDe(x)}" alt="Foto de la frente"></figure>`).join("")}</div>`:""}</div>`};
 const V={};
@@ -256,7 +311,7 @@ async function desdeQR(){
 }
 function filtradas(){
   const L=frentes(),pl=plan(),seg=E.seg||(pl?"plan":"pend"),q=E.q.toUpperCase();
-  let l=seg==="plan"&&pl?pl.n.map(n=>L.find(r=>r.n===n)).filter(Boolean):seg==="todas"?L:L.filter(r=>r.pend.length||r.tocado);
+  let l=seg==="plan"&&pl?pl.n.map(n=>L.find(r=>r.n===n)).filter(Boolean):seg==="todas"?L:L.filter(r=>r.pend.length||r.tocado||avDe(r.n).some(a=>a.fecha===E.fecha));
   l=l.filter(r=>(!E.niv||String(r.niv)===E.niv)&&(!q||(r.labor+" "+r.sector).toUpperCase().includes(q)));
   if(seg!=="plan")l.sort((a,b)=>(+b.niv||-1)-(+a.niv||-1)||a.sector.localeCompare(b.sector)||a.frente.localeCompare(b.frente));
   return{l,seg,pl,L};
@@ -264,11 +319,11 @@ function filtradas(){
 const plan=()=>P()?.data.plan?.find(x=>x.d===E.fecha)||null;
 V.frentes=()=>{
   const p=P();if(!p)return inicio();
-  const{seg,pl,L}=filtradas(),NV=[...new Set(L.map(r=>String(r.niv)))].sort((a,b)=>(+b||-1)-(+a||-1)),reg=registros(E.fecha).flat(),mh=reg.reduce((t,x)=>t+mapeado(x),0),ed=hace(p.data.men||iso(new Date(p.at)));
-  return`${barraFecha()}<div class="cif"><div style="border-color:var(--ok)"><b>${f(mh)}<small> m</small></b><span class="lbl">mapeados este día</span></div><div style="border-color:var(--warn)"><b>${f(L.reduce((t,r)=>t+r.m,0))}<small> m</small></b><span class="lbl">pendientes en ${L.filter(r=>r.pend.length).length} frentes</span></div></div>
+  const{seg,pl,L}=filtradas(),NV=[...new Set(L.map(r=>String(r.niv)))].sort((a,b)=>(+b||-1)-(+a||-1)),reg=registros(E.fecha).flat(),ah=avances().filter(a=>a.fecha===E.fecha),mh=reg.reduce((t,x)=>t+mapeado(x),0)+ah.reduce((t,a)=>t+metrosAv(a),0),me=ah.filter(a=>avEst(a)?.e!=="ok").reduce((t,a)=>t+metrosAv(a),0),ed=hace(p.data.men||iso(new Date(p.at)));
+  return`${barraFecha()}<div class="cif"><div style="border-color:var(--ok)"><b>${f(mh)}<small> m</small></b><span class="lbl">mapeados este día${me>.05?" ("+f(me)+" estimados)":""}</span></div><div style="border-color:var(--warn)"><b>${f(L.reduce((t,r)=>t+r.m,0))}<small> m</small></b><span class="lbl">pendientes en ${L.filter(r=>r.pend.length).length} frentes</span></div></div>
 ${E.ses&&!E.ses.mala&&E.ses.exp-Date.now()<20*864e5?`<div class="aviso">La llave de conexión vence el ${dm(iso(new Date(E.ses.exp)))}. Renuévala en Anolith Metrics, pestaña Terreno, y escanea el QR nuevo.</div>`:""}${ed>9?`<div class="aviso">La última mensura se subió a Metrics el ${dm(p.data.men)}. Pueden faltar disparos nuevos.</div>`:""}${p.data.rev?`<div class="aviso">Hay ${p.data.rev} marca(s) por revisar en Anolith Metrics, pestaña Terreno.</div>`:""}
 <div class="seg">${pl?`<button data-a="seg" data-s="plan" class="${seg==="plan"?"on":""}">Plan del día</button>`:""}<button data-a="seg" data-s="pend" class="${seg==="pend"?"on":""}">Pendientes</button><button data-a="seg" data-s="todas" class="${seg==="todas"?"on":""}">Todas</button></div>
-<div class="fila" style="margin-top:10px"><input type="search" id="q" value="${esc(E.q)}" placeholder="Buscar frente" aria-label="Buscar frente"><select id="niv" aria-label="Nivel" style="width:auto"><option value="">Nivel</option>${NV.map(n=>`<option value="${esc(n)}" ${n===E.niv?"selected":""}>Nv ${esc(n)}</option>`).join("")}</select></div><div id="lista"></div>`;
+<div class="fila" style="margin-top:10px"><input type="search" id="q" value="${esc(E.q)}" placeholder="Buscar frente" aria-label="Buscar frente"><select id="niv" aria-label="Nivel" style="width:auto"><option value="">Nivel</option>${NV.map(n=>`<option value="${esc(n)}" ${n===E.niv?"selected":""}>Nv ${esc(n)}</option>`).join("")}</select></div><button class="btn w" data-a="av" style="margin-top:10px">${ico("suma")} Agregar avance nuevo</button><div id="lista"></div>`;
 };
 function pintarLista(){
   const c=$("#lista");if(!c)return;const{l,seg,pl}=filtradas();
@@ -276,9 +331,10 @@ function pintarLista(){
 }
 V.hoy=()=>{
   if(!P())return inicio();
-  const R=registros(E.fecha),N=E.notas.filter(n=>n.mina===E.mina&&n.fecha===E.fecha&&!n.borrada),mt=R.flat().reduce((t,x)=>t+mapeado(x),0),cur=P().cur;
-  return`${barraFecha()}<div class="cif"><div style="border-color:var(--ok)"><b>${f(mt)}<small> m</small></b><span class="lbl">mapeados</span></div><div><b>${new Set(R.flat().map(x=>x.labor)).size}</b><span class="lbl">frentes registradas</span></div></div>
-<div class="card"><h2>Registrado este día</h2>${R.length?R.map(g=>{const a=g[0],s=Field.leer(a.res),en=g.every(x=>x.seq&&x.seq<=cur)?"en Metrics":g.every(x=>x.seq)?"enviado":"en el teléfono";return`<div class="li"><div><b>${esc(a.labor)}</b><br><span class="est ${s.st==="ok"?"ok":s.st==="no"?"no":"warn"}">${s.st==="ok"?"Mapeado":s.st==="no"?"No mapeable":"Parcial "+s.pp+"%"}</span> <span class="lbl">${f(g.reduce((t,x)=>t+(s.st==="no"?x.m:mapeado(x)),0))} m · ${g.length} disparo(s)${s.mot?" · "+esc(s.mot):""}<br>${en}</span></div><button class="btn" data-a="des" data-g="${a.gid}">Deshacer</button></div>`}).join(""):'<div class="vacio">Todavía no registras frentes en esta fecha.</div>'}</div>
+  const R=registros(E.fecha),N=E.notas.filter(n=>n.mina===E.mina&&n.fecha===E.fecha&&!n.borrada),AV=avances().filter(a=>a.fecha===E.fecha),me=AV.filter(a=>avEst(a)?.e!=="ok").reduce((t,a)=>t+metrosAv(a),0),mt=R.flat().reduce((t,x)=>t+mapeado(x),0)+AV.reduce((t,a)=>t+metrosAv(a),0),cur=P().cur;
+  return`${barraFecha()}<div class="cif"><div style="border-color:var(--ok)"><b>${f(mt)}<small> m</small></b><span class="lbl">mapeados${me>.05?" ("+f(me)+" estimados)":""}</span></div><div><b>${new Set([...R.flat(),...AV].map(x=>nor(x.labor))).size}</b><span class="lbl">frentes registradas</span></div></div>
+${!R.length&&AV.length?"":`<div class="card"><h2>Registrado este día</h2>${R.length?R.map(g=>{const a=g[0],s=Field.leer(a.res),en=g.every(x=>x.seq&&x.seq<=cur)?"en Metrics":g.every(x=>x.seq)?"enviado":"en el teléfono";return`<div class="li"><div><b>${esc(a.labor)}</b><br><span class="est ${s.st==="ok"?"ok":s.st==="no"?"no":"warn"}">${s.st==="ok"?"Mapeado":s.st==="no"?"No mapeable":"Parcial "+s.pp+"%"}</span> <span class="lbl">${f(g.reduce((t,x)=>t+(s.st==="no"?x.m:mapeado(x)),0))} m · ${g.length} disparo(s)${s.mot?" · "+esc(s.mot):""}<br>${en}</span></div><button class="btn" data-a="des" data-g="${a.gid}">Deshacer</button></div>`}).join(""):'<div class="vacio">Todavía no registras frentes en esta fecha.</div>'}</div>`}
+${AV.length?`<div class="card"><h2>Avances nuevos</h2>${AV.map(a=>avHTML(a,1)).join("")}</div>`:""}
 ${N.length?`<div class="card"><h2>Notas</h2>${N.map(n=>`<div style="margin-top:10px"><b>${esc(n.labor)}</b>${notaHTML(n)}</div>`).join("")}</div>`:""}`;
 };
 V.ajustes=()=>{
@@ -288,7 +344,7 @@ V.ajustes=()=>{
 <div class="card"><h2>Pantalla</h2><div class="seg"><button data-a="tema" data-t="dark" class="${document.documentElement.dataset.theme==="dark"?"on":""}">Oscura</button><button data-a="tema" data-t="light" class="${document.documentElement.dataset.theme==="light"?"on":""}">Clara</button></div></div>
 <div class="card lbl">Versión ${VER}. Lo que registras queda guardado en este teléfono hasta que se envía. No borres los datos del navegador ni desinstales la app con envíos pendientes.</div>`;
 };
-const pend=()=>{const m=E.marcas.filter(x=>!x.seq).length,n=E.notas.filter(x=>x.env!==x.ver).length,h=E.fotos.filter(x=>!x.ruta&&!x.borrada&&!x.suelta).length;return{m,n,h,t:m+n+h}};
+const pend=()=>{const m=E.marcas.filter(x=>!x.seq).length,n=E.notas.filter(x=>x.env!==x.ver).length,h=E.fotos.filter(x=>!x.ruta&&!x.borrada&&!x.suelta).length;const v=E.avs.filter(x=>x.env!==x.ver).length;return{m,n,h,v,t:m+n+h+v}};
 function cabecera(){
   const p=P(),n=pend(),b=$("#estado"),s=E.ses,sin=!navigator.onLine;
   $("#sub").textContent=p?E.mina+" · lista del "+hora(p.at):"Registro de mapeo en terreno";
@@ -333,11 +389,13 @@ document.addEventListener("click",async e=>{
   else if(a==="des"){const g=E.marcas.filter(y=>y.gid===x.g);hoja("¿Deshacer este registro?",`<b>${esc(g[0].labor)}</b>\n${g.length} disparo(s) vuelven a como estaban antes.`,[["Sí, deshacer",()=>deshacer(x.g),"p"],["Cancelar"]])}
   else if(a==="salir"){const n=pend().t;hoja("¿Desconectar este teléfono?",n?"Tienes "+n+" registro(s) sin enviar. Quedan guardados en el teléfono y se envían cuando vuelvas a conectarlo.":"Tus registros quedan guardados en el teléfono.",[["Sí, desconectar",async()=>{await Field.salir();await cargar();pintar()},"p"],["Cancelar"]])}
   else if(a==="nueva"){E.nueva.postMessage("actualizar")}
+  else if(a==="eav"){const v=E.avs.find(y=>y.aid===b.closest("[data-aid]").dataset.aid);if(v)pedirAvance(P().data.fr.find(r=>r.n===v.n)||{...v},v)}
+  else if(a==="av"&&!b.closest("[data-n]"))elegirFrente();
   else if(a==="enota"){const n=E.notas.find(y=>y.nid===b.closest("[data-nid]").dataset.nid);if(n)abrirNota(null,n)}
   else{
     const c=b.closest("[data-n]"),r=c&&frentes().find(y=>y.n===c.dataset.n);if(!r)return;
     const k=b.closest("[data-k]"),s=k?r.sh.find(y=>y.k===k.dataset.k):null;
-    if(a==="map")pedirMap(r,s);else if(a==="par")pedirPar(r,s);else if(a==="no")pedirNo(r,s);else if(a==="nota")abrirNota(r);
+    if(a==="map")pedirMap(r,s);else if(a==="par")pedirPar(r,s);else if(a==="no")pedirNo(r,s);else if(a==="nota")abrirNota(r);else if(a==="av")pedirAvance(r);
   }
 });
 document.addEventListener("toggle",e=>{const c=e.target.closest?.("[data-n]");if(c&&e.target.tagName==="DETAILS")E.abiertas[e.target.open?"add":"delete"](c.dataset.n)},true);

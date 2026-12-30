@@ -1,5 +1,5 @@
 /* Anolith Field: funciona sin señal y envía lo pendiente cuando vuelve la conexión. */
-const VERSION = "2.0.0";
+const VERSION = "2.1.0";
 const CAJA = "field-neon-" + VERSION, BASE = ["./", "index.html", "sync.js", "manifest.webmanifest", "icono-192.png", "icono-512.png", "icono-mascara.png"];
 importScripts("sync.js");
 self.addEventListener("install", e => e.waitUntil(caches.open(CAJA).then(c => c.addAll(BASE.map(u => new Request(u, { cache: "reload" }))))));
