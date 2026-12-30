@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Anolith Field prueba</title>
+<title>Anolith Field</title>
 <meta name="theme-color" content="#15181c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
@@ -63,12 +63,11 @@ nav button.on{color:var(--cu2);background:rgba(201,138,75,.17)}
 .ops{display:grid;gap:8px}.ops .btn{justify-content:flex-start;text-align:left}
 .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fotos:empty{display:none}.fotos figure{margin:0;position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--panel2)}.fotos img{width:100%;height:100%;object-fit:cover;display:block}.fotos button{position:absolute;top:4px;right:4px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center}
 .li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.li:first-of-type{border-top:0}.li>div{min-width:0;overflow-wrap:anywhere}
-.pru{font-size:11px;font-weight:700;letter-spacing:.04em;color:#1c1209;background:#e0a86e;border-radius:4px;padding:1px 6px;vertical-align:1px}
 .vacio{text-align:center;padding:34px 10px;color:var(--muted)}
 </style>
 </head>
 <body class="an">
-<header><svg class="logo" viewBox="40 24 432 464" aria-hidden="true"><polygon points="256,44 439.6,150 439.6,362 256,468 72.4,362 72.4,150" fill="none" stroke="#ece8e1" stroke-width="22" stroke-linejoin="round"/><path d="M160 366V262a96 96 0 0 1 192 0v104" fill="none" stroke="#ece8e1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 296l38 38 74-88" fill="none" stroke="#c98a4b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tit"><b>Anolith Field <span class="pru">PRUEBA</span></b><div id="sub"></div></div><button id="estado" data-a="estado"><i></i><span></span></button></header>
+<header><svg class="logo" viewBox="40 24 432 464" aria-hidden="true"><polygon points="256,44 439.6,150 439.6,362 256,468 72.4,362 72.4,150" fill="none" stroke="#ece8e1" stroke-width="22" stroke-linejoin="round"/><path d="M160 366V262a96 96 0 0 1 192 0v104" fill="none" stroke="#ece8e1" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 296l38 38 74-88" fill="none" stroke="#c98a4b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tit"><b>Anolith Field</b><div id="sub"></div></div><button id="estado" data-a="estado"><i></i><span></span></button></header>
 <main id="v"></main>
 <nav id="nav"></nav>
 <div id="tostada"></div>
@@ -77,7 +76,7 @@ nav button.on{color:var(--cu2);background:rgba(201,138,75,.17)}
 <script src="sync.js"></script>
 <script>
 "use strict";
-const VER="prueba 1 (Neon)",$=s=>document.querySelector(s);
+const VER="2.0.0",$=s=>document.querySelector(s);
 const I={frentes:'<path d="M3 20V12a9 9 0 0 1 18 0v8M7.5 20v-8a4.5 4.5 0 0 1 9 0v8"/><path d="M2 20h20"/>',hoy:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 13l3 3 5-6"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',izq:'<path d="M15 5l-7 7 7 7"/>',der:'<path d="M9 5l7 7-7 7"/>',ok:'<path d="M5 12.5l5 5L20 7"/>',nota:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',cam:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',gal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/>'};
 const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -94,7 +93,7 @@ let ultHoy=hoy();
 /* ---- estado ---- */
 async function cargar(){
   [E.pkg,E.marcas,E.notas,E.fotos,E.ses,E.err,E.ult]=await Promise.all([Field.get("kv","pkg").then(x=>x||{}),Field.all("marcas"),Field.all("notas"),Field.all("fotos"),Field.sesion(),Field.get("kv","err"),Field.get("kv","ult")]);
-  const M=Object.keys(E.pkg).sort();if(!M.includes(E.mina))E.mina=M.includes(localStorage.getItem("anolith-field-prueba-mina"))?localStorage.getItem("anolith-field-prueba-mina"):M[0]||"";
+  const M=Object.keys(E.pkg).sort();if(!M.includes(E.mina))E.mina=M.includes(localStorage.getItem("anolith-field-mina"))?localStorage.getItem("anolith-field-mina"):M[0]||"";
 }
 const P=()=>E.pkg[E.mina]||null;
 const kk=x=>(x.mid??x.i)+"\n"+x.k;
@@ -244,7 +243,7 @@ ${r.sh.length>1||(r.sh.length&&r.tocado)?`<details ${ab?"open":""}><summary>Ver 
 const notaHTML=n=>{const F=E.fotos.filter(x=>x.nid===n.nid&&!x.borrada&&!x.suelta);return`<div class="disp" style="margin-top:12px;padding-bottom:0" data-nid="${n.nid}"><div class="cab"><span class="lbl">Nota del ${dm(n.fecha)}${n.env!==n.ver?" · por enviar":""}</span><button class="btn" style="min-height:44px;padding:0 12px" data-a="enota">Editar</button></div><div style="white-space:pre-line;overflow-wrap:anywhere">${esc(n.texto)}</div>${F.length?`<div class="fotos" style="margin-top:8px">${F.map(x=>`<figure><img src="${urlDe(x)}" alt="Foto de la frente"></figure>`).join("")}</div>`:""}</div>`};
 const V={};
 function inicio(){
-  if(!E.ses)return`<div class="card" style="display:grid;gap:14px"><h2>Conecta el teléfono</h2><p class="lbl">En el computador abre Anolith Metrics_prueba, pestaña Terreno, y escanea con la cámara el código QR. También puedes pegar aquí el código de conexión. Solo se hace una vez.</p>${formulario()}</div>`;
+  if(!E.ses)return`<div class="card" style="display:grid;gap:14px"><h2>Conecta el teléfono</h2><p class="lbl">En el computador abre Anolith Metrics, pestaña Terreno, y escanea con la cámara el código QR. También puedes pegar aquí el código de conexión. Solo se hace una vez.</p>${formulario()}</div>`;
   return`<div class="card vacio"><h2 style="color:var(--ink)">Aún no hay frentes</h2><p style="margin-top:8px">Abre Anolith Metrics en tu computador, pestaña Terreno, revisa que diga Conectado y vuelve a tocar Actualizar.</p><button class="btn p w" data-a="enviar" style="margin-top:16px">Actualizar</button></div>`;
 }
 const formulario=()=>`<form id="login" style="display:grid;gap:12px"><label class="campo">Código de conexión<textarea name="cod" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…~eyJ…" required style="font-size:13px"></textarea></label><div class="est warn" id="lerr" hidden></div><button class="btn p w">Conectar</button></form>`;
@@ -253,7 +252,7 @@ async function desdeQR(){
   const m=location.hash.match(/^#k=(.+)$/);if(!m)return;history.replaceState(null,"",location.pathname);
   let cod;try{cod=decodeURIComponent(m[1]);const n=Field.abrirLlave(cod);if(E.ses&&!E.ses.mala&&E.ses.at===n.at)return tostada("Este teléfono ya está conectado")}catch(e){return hoja("No se pudo conectar",esc(e.message),[["Entendido"]])}
   const ir=async()=>{try{await Field.entrar(cod);await cargar();E.tab="frentes";pintar();enviar(true)}catch(e){setTimeout(()=>hoja("No se pudo conectar",esc(e.message),[["Reintentar",()=>{ir()},"p"],["Cancelar"]]),50)}};
-  hoja("¿Conectar este teléfono?","Recibirá las frentes de Anolith Metrics_prueba y le enviará lo que marques.",[["Sí, conectar",()=>{ir()},"p"],["Cancelar"]]);
+  hoja("¿Conectar este teléfono?","Recibirá las frentes de Anolith Metrics y le enviará lo que marques.",[["Sí, conectar",()=>{ir()},"p"],["Cancelar"]]);
 }
 function filtradas(){
   const L=frentes(),pl=plan(),seg=E.seg||(pl?"plan":"pend"),q=E.q.toUpperCase();
@@ -267,7 +266,7 @@ V.frentes=()=>{
   const p=P();if(!p)return inicio();
   const{seg,pl,L}=filtradas(),NV=[...new Set(L.map(r=>String(r.niv)))].sort((a,b)=>(+b||-1)-(+a||-1)),reg=registros(E.fecha).flat(),mh=reg.reduce((t,x)=>t+mapeado(x),0),ed=hace(p.data.men||iso(new Date(p.at)));
   return`${barraFecha()}<div class="cif"><div style="border-color:var(--ok)"><b>${f(mh)}<small> m</small></b><span class="lbl">mapeados este día</span></div><div style="border-color:var(--warn)"><b>${f(L.reduce((t,r)=>t+r.m,0))}<small> m</small></b><span class="lbl">pendientes en ${L.filter(r=>r.pend.length).length} frentes</span></div></div>
-${ed>9?`<div class="aviso">La última mensura se subió a Metrics el ${dm(p.data.men)}. Pueden faltar disparos nuevos.</div>`:""}${p.data.rev?`<div class="aviso">Hay ${p.data.rev} marca(s) por revisar en Anolith Metrics, pestaña Terreno.</div>`:""}
+${E.ses&&!E.ses.mala&&E.ses.exp-Date.now()<20*864e5?`<div class="aviso">La llave de conexión vence el ${dm(iso(new Date(E.ses.exp)))}. Renuévala en Anolith Metrics, pestaña Terreno, y escanea el QR nuevo.</div>`:""}${ed>9?`<div class="aviso">La última mensura se subió a Metrics el ${dm(p.data.men)}. Pueden faltar disparos nuevos.</div>`:""}${p.data.rev?`<div class="aviso">Hay ${p.data.rev} marca(s) por revisar en Anolith Metrics, pestaña Terreno.</div>`:""}
 <div class="seg">${pl?`<button data-a="seg" data-s="plan" class="${seg==="plan"?"on":""}">Plan del día</button>`:""}<button data-a="seg" data-s="pend" class="${seg==="pend"?"on":""}">Pendientes</button><button data-a="seg" data-s="todas" class="${seg==="todas"?"on":""}">Todas</button></div>
 <div class="fila" style="margin-top:10px"><input type="search" id="q" value="${esc(E.q)}" placeholder="Buscar frente" aria-label="Buscar frente"><select id="niv" aria-label="Nivel" style="width:auto"><option value="">Nivel</option>${NV.map(n=>`<option value="${esc(n)}" ${n===E.niv?"selected":""}>Nv ${esc(n)}</option>`).join("")}</select></div><div id="lista"></div>`;
 };
@@ -329,8 +328,8 @@ document.addEventListener("click",async e=>{
   else if(a==="dia"){const n=mas(E.fecha,+x.n);E.fecha=n>hoy()?hoy():n;E.seg="";pintar()}
   else if(a==="ahoy"){E.fecha=hoy();E.seg="";pintar()}
   else if(a==="seg"){E.seg=x.s;pintar()}
-  else if(a==="mina"){E.mina=x.m;E.niv="";localStorage.setItem("anolith-field-prueba-mina",x.m);pintar()}
-  else if(a==="tema"){document.documentElement.dataset.theme=x.t;localStorage.setItem("anolith-field-prueba-tema",x.t);pintar()}
+  else if(a==="mina"){E.mina=x.m;E.niv="";localStorage.setItem("anolith-field-mina",x.m);pintar()}
+  else if(a==="tema"){document.documentElement.dataset.theme=x.t;localStorage.setItem("anolith-field-tema",x.t);pintar()}
   else if(a==="des"){const g=E.marcas.filter(y=>y.gid===x.g);hoja("¿Deshacer este registro?",`<b>${esc(g[0].labor)}</b>\n${g.length} disparo(s) vuelven a como estaban antes.`,[["Sí, deshacer",()=>deshacer(x.g),"p"],["Cancelar"]])}
   else if(a==="salir"){const n=pend().t;hoja("¿Desconectar este teléfono?",n?"Tienes "+n+" registro(s) sin enviar. Quedan guardados en el teléfono y se envían cuando vuelvas a conectarlo.":"Tus registros quedan guardados en el teléfono.",[["Sí, desconectar",async()=>{await Field.salir();await cargar();pintar()},"p"],["Cancelar"]])}
   else if(a==="nueva"){E.nueva.postMessage("actualizar")}
@@ -365,7 +364,7 @@ if("serviceWorker"in navigator){
   }).catch(()=>{});
 }
 (async()=>{
-  document.documentElement.dataset.theme=localStorage.getItem("anolith-field-prueba-tema")||"dark";if(history.state?.h)history.replaceState(null,"");
+  document.documentElement.dataset.theme=localStorage.getItem("anolith-field-tema")||"dark";if(history.state?.h)history.replaceState(null,"");
   try{await cargar()}catch(e){$("#v").innerHTML='<div class="aviso mal">Este navegador no permite guardar datos. Abre la app en Chrome, fuera del modo incógnito.</div>';return}
   pintar();navigator.storage?.persist?.();
   const d=await Field.get("kv","borrador");if(d)abrirNota(null,null,d);

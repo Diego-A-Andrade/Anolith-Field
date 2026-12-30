@@ -1,10 +1,10 @@
-/* Anolith Field PRUEBA (Neon): base local y envío. Lo usan la página y el service worker. */
+/* Anolith Field: base local y envío. Lo usan la página y el service worker. */
 (function (G) {
 "use strict";
 let pdb = null;
 function abrir() {
   return pdb ??= new Promise((ok, mal) => {
-    const r = indexedDB.open("anolith-field-prueba", 1);
+    const r = indexedDB.open("anolith-field-neon", 1);
     r.onupgradeneeded = () => {
       const d = r.result;
       d.createObjectStore("kv");
@@ -61,8 +61,8 @@ async function entrar(cod) {
 async function fallo(r) {
   const j = await r.json().catch(() => ({})), c = j.code || "";
   if (r.status === 401) return err("Neon no aceptó la llave. Revisa que jwks.json esté publicado y sea el de esta llave.", { ses: true, http: 401 });
-  if (r.status === 404 || /PGRST205|42P01/.test(c)) return err("Neon no encuentra las tablas. Ejecuta 1_neon_prueba.sql y toca Refresh schema cache.", { http: r.status });
-  if (r.status === 403 || c === "42501") return err("Neon no dio permiso. Ejecuta de nuevo 1_neon_prueba.sql.", { http: r.status });
+  if (r.status === 404 || /PGRST205|42P01/.test(c)) return err("Neon no encuentra las tablas. Ejecuta 1_neon.sql y toca Refresh schema cache.", { http: r.status });
+  if (r.status === 403 || c === "42501") return err("Neon no dio permiso. Ejecuta de nuevo 1_neon.sql.", { http: r.status });
   return err("El servidor rechazó el envío (" + r.status + (j.message ? ": " + j.message : "") + ").", { red: r.status >= 500 || r.status === 429, http: r.status });
 }
 /* cambio de proyecto: lo que Metrics ya incorporó queda como historial; el resto, y las notas y fotos que siguen en el teléfono, se envían al proyecto nuevo */
@@ -147,7 +147,7 @@ async function limpiar() {
 }
 /* Orden: primero lo que mueve los KPI, después la lista de frentes, después notas y al final las fotos (lo más pesado). */
 function sync(aviso) {
-  return conLlave("anolith-field-prueba-sync", { ifAvailable: true }, async l => {
+  return conLlave("anolith-field-neon-sync", { ifAvailable: true }, async l => {
     if (!l) return { ocupado: true };
     const r = { ok: false };
     try {
